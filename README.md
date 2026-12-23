@@ -35,8 +35,35 @@ front matter, following `src/tutorials/welcome.md`. Images can be stored in
 Only trusted authors should be allowed to edit Markdown, which can contain HTML.
 
 The deployed admin does not provide remote login by itself. GitHub Pages is
-static; remote editing would require a separately configured GitHub OAuth
-service for Decap CMS. The local admin needs no OAuth service or credentials.
+static; remote editing requires a separately deployed GitHub OAuth service.
+The included OAuth service keeps the GitHub client secret off GitHub Pages:
+
+1. Create a GitHub OAuth App. Set its callback URL to the deployed OAuth
+   service URL plus `/callback`, for example
+   `https://cms-auth.example.com/callback`.
+2. Set `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and
+   `OAUTH_ALLOWED_ORIGIN=https://nikhil-sapdev.github.io` in the OAuth hosting
+   environment. Set `OAUTH_PUBLIC_URL` to the public HTTPS OAuth service origin
+   when it differs from the host's internal URL. `PORT` may also be set.
+3. Deploy `oauth/server.js` on a Node-compatible host.
+4. Update `src/admin/config.yml`:
+
+   ```yaml
+   base_url: https://cms-auth.example.com
+   auth_endpoint: auth
+   ```
+
+5. Grant repository write access to each authorized GitHub account. Decap CMS
+   writes through the GitHub API; GitHub repository permissions are the
+   authorization boundary.
+
+Do not put `GITHUB_CLIENT_SECRET` in Decap config or in this repository.
+The local admin needs no OAuth service or credentials. Run the remote service
+with:
+
+```sh
+GITHUB_CLIENT_ID=... GITHUB_CLIENT_SECRET=... npm run oauth
+```
 
 ## GitHub Pages
 

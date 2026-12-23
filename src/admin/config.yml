@@ -2,6 +2,9 @@ backend:
   name: github
   repo: nikhil-sapdev/CapM
   branch: main
+  # Set base_url and auth_endpoint after deploying oauth/server.js.
+  # base_url: https://cms-auth.example.com
+  # auth_endpoint: auth
 local_backend: true
 media_folder: src/assets/uploads
 public_folder: /CapM/assets/uploads
