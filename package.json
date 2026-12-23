@@ -5,7 +5,8 @@
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve",
-    "cms": "decap-server"
+    "cms": "decap-server",
+    "oauth": "node oauth/server.js"
   },
   "type": "commonjs",
   "devDependencies": {
