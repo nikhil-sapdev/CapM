@@ -1,0 +1,16 @@
+{
+  "name": "capm",
+  "version": "1.0.0",
+  "description": "Cloud Application Programming Model",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "cms": "decap-server"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@11ty/eleventy": "3.2.0",
+    "decap-server": "3.12.1"
+  },
+  "private": true
+}

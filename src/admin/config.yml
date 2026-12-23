@@ -1,0 +1,17 @@
+backend:
+  name: github
+  repo: nikhil-sapdev/CapM
+  branch: main
+local_backend: true
+media_folder: src/assets/uploads
+public_folder: /CapM/assets/uploads
+collections:
+  - name: tutorials
+    label: Tutorials
+    folder: src/tutorials
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+      - { label: Body, name: body, widget: markdown }

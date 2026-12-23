@@ -148,6 +148,9 @@ vite.config.ts.timestamp-*
 # Astro generated types
 .astro/
 
+# Eleventy build output
+_site/
+
 # Turbo Repo (https://turborepo.dev/)
 .turbo
 
