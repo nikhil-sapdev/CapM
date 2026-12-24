@@ -1,0 +1,14 @@
+name = "capm-admin"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Public values. Change them to your own.
+GITHUB_CLIENT_ID = "PASTE_CLIENT_ID"
+ALLOWED_GITHUB_LOGINS = "nikhil-sapdev"
+ALLOWED_ORIGINS = "https://nikhil-sapdev.github.io,http://localhost:8080"
+
+# Secrets, set them with wrangler, not in this file:
+#   npx wrangler secret put GITHUB_CLIENT_SECRET
+#   npx wrangler secret put GITHUB_TOKEN
+#   npx wrangler secret put SESSION_SECRET
