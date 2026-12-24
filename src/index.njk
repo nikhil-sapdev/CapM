@@ -5,6 +5,14 @@ title: Tutorials
 <p>Notes and tutorials about the SAP Cloud Application Programming Model.</p>
 <ul>
   {% for tutorial in collections.tutorial | reverse %}
-    <li><a href="{{ tutorial.url | url }}">{{ tutorial.data.title | escape }}</a></li>
+    <li>
+      <a href="{{ tutorial.url | url }}">{{ tutorial.data.title | escape }}</a>
+      {% if tutorial.data.description %}
+        <p>{{ tutorial.data.description | escape }}</p>
+      {% endif %}
+      {% if tutorial.data.topics %}
+        <p>Topics: {{ tutorial.data.topics | join(", ") | escape }}</p>
+      {% endif %}
+    </li>
   {% endfor %}
 </ul>
