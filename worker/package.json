@@ -1,0 +1,10 @@
+{
+  "name": "capm-admin-worker",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}
