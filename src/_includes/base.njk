@@ -4,9 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ title | escape }} | SAP CAPM Tutorials</title>
+    <link rel="stylesheet" href="{{ '/assets/site.css' | url }}">
+    <script src="{{ '/assets/site-nav.js' | url }}" defer></script>
   </head>
   <body>
-    <header><a href="{{ '/' | url }}">SAP CAPM Tutorials</a></header>
+    <header class="top">
+      <a class="brand" href="{{ '/' | url }}">SAP CAPM Tutorials</a>
+      <nav class="nav">
+        <a class="button" href="{{ '/' | url }}">Home</a>
+        <a class="button" id="accountLink" href="{{ '/admin/' | url }}">Sign in</a>
+      </nav>
+    </header>
     <main>
       <h1>{{ title | escape }}</h1>
       {{ content | safe }}
