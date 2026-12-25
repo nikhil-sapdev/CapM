@@ -2,8 +2,8 @@
 import { adminConfig } from "./admin-config.js";
 
 export var SITE = "https://nikhil-sapdev.github.io/CapM";
-export var SESSION_KEY = "capm-admin-session";
-export var workerBase = String((adminConfig && adminConfig.workerUrl) || "").replace(/\/+$/, "");
+var SESSION_KEY = "capm-admin-session";
+var workerBase = String((adminConfig && adminConfig.workerUrl) || "").replace(/\/+$/, "");
 
 export function el(id) { return document.getElementById(id); }
 
