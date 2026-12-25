@@ -167,6 +167,13 @@ export function initEditor(options) {
     el("deleteHint").hidden = !isEdit;
   }
 
+  // Redraws the page hint, the preview and the tutorial list.
+  function refresh() {
+    updateSlugHint();
+    renderPreview();
+    onChanged(editingSlug);
+  }
+
   function startEditing(post) {
     var fields = parsePost(post.content);
     editingSlug = post.slug;
@@ -178,10 +185,8 @@ export function initEditor(options) {
     el("postTopics").value = (fields.topics || []).join(", ");
     el("postBody").value = fields.body.trim();
     mode(true);
-    updateSlugHint();
-    renderPreview();
+    refresh();
     clearStatus(el("publishStatus"));
-    onChanged(editingSlug);
     el("postForm").scrollIntoView({ behavior: "smooth", block: "start" });
     el("postTitle").focus();
   }
@@ -192,19 +197,15 @@ export function initEditor(options) {
     el("postForm").reset();
     el("postDate").value = new Date().toISOString().slice(0, 10);
     mode(false);
-    updateSlugHint();
-    renderPreview();
+    refresh();
     clearStatus(el("publishStatus"));
-    onChanged("");
   }
 
   function show(login) {
     el("userLabel").textContent = login ? "@" + login : "";
     showView("editor");
     if (!el("postDate").value) el("postDate").value = new Date().toISOString().slice(0, 10);
-    updateSlugHint();
-    renderPreview();
-    onChanged(editingSlug);
+    refresh();
   }
 
   function wire() {
@@ -347,6 +348,5 @@ export function initEditor(options) {
     show: show,
     startEditing: startEditing,
     resetForm: resetForm,
-    editingSlug: function () { return editingSlug; },
   };
 }
