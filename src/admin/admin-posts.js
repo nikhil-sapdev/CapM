@@ -122,5 +122,5 @@ export function initPosts(options) {
 
   el("refreshButton").addEventListener("click", function () { load(); });
 
-  return { load: load, setEditing: setEditing, remove: removePost };
+  return { load: load, setEditing: setEditing };
 }
