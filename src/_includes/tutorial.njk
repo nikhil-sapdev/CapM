@@ -1,0 +1,32 @@
+---
+layout: base.njk
+---
+<article class="article">
+  <header class="article-head">
+    <p class="eyebrow">Tutorial</p>
+    <h1>{{ title | escape }}</h1>
+    {% if description %}<p class="lead">{{ description | escape }}</p>{% endif %}
+    <div class="meta">
+      {% if date %}<time datetime="{{ date | isoDate }}">{{ date | shortDate }}</time>{% endif %}
+      <span class="dot" aria-hidden="true">•</span>
+      <span>{{ content | readTime }} min read</span>
+      {% if topics %}
+        <span class="chips">
+          {% for topic in topics %}<span class="chip">{{ topic | escape }}</span>{% endfor %}
+        </span>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="article-grid">
+    <nav class="toc" id="toc" aria-label="On this page" hidden>
+      <p class="toc-title">On this page</p>
+      <ul></ul>
+    </nav>
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+  </div>
+
+  <p class="post-footer"><a href="{{ '/' | url }}">← All tutorials</a></p>
+</article>
