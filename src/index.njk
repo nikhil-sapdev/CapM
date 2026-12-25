@@ -1,18 +1,31 @@
 ---
 layout: base.njk
 title: Tutorials
+description: Notes and tutorials about the SAP Cloud Application Programming Model.
 ---
-<p>Notes and tutorials about the SAP Cloud Application Programming Model.</p>
-<ul>
-  {% for tutorial in collections.tutorial | reverse %}
-    <li>
-      <a href="{{ tutorial.url | url }}">{{ tutorial.data.title | escape }}</a>
-      {% if tutorial.data.description %}
-        <p>{{ tutorial.data.description | escape }}</p>
-      {% endif %}
+<div class="hero">
+  <h1>SAP CAPM Tutorials</h1>
+  <p class="lead">Short, practical guides for the SAP Cloud Application Programming Model.</p>
+</div>
+{% set posts = collections.tutorial | reverse %}
+{% if posts.length %}
+<ul class="cards">
+  {% for tutorial in posts %}
+    <li class="card">
+      <h2><a href="{{ tutorial.url | url }}">{{ tutorial.data.title | escape }}</a></h2>
+      <p class="card-meta">
+        {% if tutorial.date %}<time datetime="{{ tutorial.date | isoDate }}">{{ tutorial.date | shortDate }}</time>{% endif %}
+        <span>{{ tutorial.templateContent | readTime }} min read</span>
+      </p>
+      {% if tutorial.data.description %}<p>{{ tutorial.data.description | escape }}</p>{% endif %}
       {% if tutorial.data.topics %}
-        <p>Topics: {{ tutorial.data.topics | join(", ") | escape }}</p>
+        <p class="chips">
+          {% for topic in tutorial.data.topics %}<span class="chip">{{ topic | escape }}</span>{% endfor %}
+        </p>
       {% endif %}
     </li>
   {% endfor %}
 </ul>
+{% else %}
+<p class="empty">No tutorials yet.</p>
+{% endif %}
