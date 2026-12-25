@@ -3,21 +3,34 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ title | escape }} | SAP CAPM Tutorials</title>
+    <title>{% if title and title != "Tutorials" %}{{ title | escape }} | {% endif %}SAP CAPM Tutorials</title>
+    {% if description %}<meta name="description" content="{{ description | escape }}">{% endif %}
+    <meta name="theme-color" content="#12344d">
     <link rel="stylesheet" href="{{ '/assets/site.css' | url }}">
+    <link rel="stylesheet" href="{{ '/assets/article.css' | url }}">
     <script src="{{ '/assets/site-nav.js' | url }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
+    <script src="{{ '/assets/tutorial.js' | url }}" defer></script>
   </head>
   <body>
+    <a class="skip" href="#content">Skip to the content</a>
     <header class="top">
-      <a class="brand" href="{{ '/' | url }}">SAP CAPM Tutorials</a>
-      <nav class="nav">
-        <a class="button" href="{{ '/' | url }}">Home</a>
-        <a class="button" id="accountLink" href="{{ '/admin/' | url }}">Sign in</a>
-      </nav>
+      <div class="top-inner">
+        <a class="brand" href="{{ '/' | url }}">SAP CAPM Tutorials</a>
+        <nav class="nav" aria-label="Main">
+          <a class="button" href="{{ '/' | url }}">Home</a>
+          <a class="button" id="accountLink" href="{{ '/admin/' | url }}">Sign in</a>
+        </nav>
+      </div>
     </header>
-    <main>
-      <h1>{{ title | escape }}</h1>
+    <main id="content" class="container">
       {{ content | safe }}
     </main>
+    <footer class="site">
+      <div class="container">
+        <p>SAP Cloud Application Programming Model tutorials. Published with GitHub Pages.</p>
+      </div>
+    </footer>
   </body>
 </html>
