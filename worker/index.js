@@ -1,9 +1,10 @@
 // Cloudflare Worker for the CapM tutorial admin.
 //
-// It does three jobs:
+// It does four jobs:
 //   1. GitHub sign-in. The page sends you to /login, GitHub confirms who you are.
 //   2. A short signed session ticket for the browser. It is not a GitHub token.
-//   3. Publish a tutorial or an image with the GitHub token kept here as a secret.
+//   3. List, publish, change or delete a tutorial, and upload an image.
+//   4. The GitHub token stays here as a secret.
 
 const OWNER = "nikhil-sapdev";
 const REPO = "CapM";
@@ -198,6 +199,39 @@ async function writeFile(env, path, message, base64Content, sha) {
   return github(env, contentsPath(path), { method: "PUT", body: JSON.stringify(body) });
 }
 
+async function deleteFile(env, path, message, sha) {
+  const body = { message, branch: BRANCH, sha };
+  return github(env, contentsPath(path), { method: "DELETE", body: JSON.stringify(body) });
+}
+
+function decodeBase64(text) {
+  const raw = atob(String(text || "").replace(/\s+/g, ""));
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  return dec.decode(bytes);
+}
+
+// Reads title and date from the front matter at the top of a post.
+function readFrontMatter(text) {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(String(text || ""));
+  if (!match) return {};
+  const out = {};
+  for (const line of match[1].split(/\r?\n/)) {
+    const field = /^([A-Za-z_]+):\s*(.*)$/.exec(line);
+    if (!field) continue;
+    let value = field[2].trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    }
+    out[field[1]] = value;
+  }
+  return out;
+}
+
+function isSlug(value) {
+  return /^[a-z0-9][a-z0-9-]{0,79}$/.test(value);
+}
+
 /* ---- routes ---- */
 
 function redirect(location) {
@@ -296,7 +330,7 @@ async function handlePublish(request, env) {
   const message = String(data.message || "").trim().slice(0, 200);
   const overwrite = data.overwrite === true;
 
-  if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(slug)) {
+  if (!isSlug(slug)) {
     throw new HttpError(400, "The page address is not valid.");
   }
   if (!content || content.length > MAX_CONTENT_CHARS) {
@@ -311,6 +345,44 @@ async function handlePublish(request, env) {
   const result = await writeFile(env, path, message, toBase64(enc.encode(content)), sha);
   return jsonResponse(request, env, {
     status: "published",
+    path,
+    commitUrl: result && result.commit ? result.commit.html_url : null,
+  });
+}
+
+async function handlePosts(request, env) {
+  await requireAuthor(request, env);
+  const listing = await github(env, contentsPath("src/tutorials") + "?ref=" + BRANCH);
+  const files = Array.isArray(listing) ? listing.filter((item) => item.type === "file" && /\.md$/i.test(item.name)) : [];
+
+  const posts = await Promise.all(
+    files.slice(0, 100).map(async (file) => {
+      const path = "src/tutorials/" + file.name;
+      const slug = file.name.replace(/\.md$/i, "");
+      const data = await github(env, contentsPath(path) + "?ref=" + BRANCH);
+      const content = data && typeof data.content === "string" ? decodeBase64(data.content) : "";
+      const meta = readFrontMatter(content);
+      return { slug, path, title: meta.title || slug, date: meta.date || "", content };
+    })
+  );
+  posts.sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.slug.localeCompare(b.slug));
+
+  return jsonResponse(request, env, { posts });
+}
+
+async function handleDelete(request, env) {
+  await requireAuthor(request, env);
+  const data = await readJson(request);
+  const slug = String(data.slug || "").trim();
+  if (!isSlug(slug)) throw new HttpError(400, "The page address is not valid.");
+
+  const path = "src/tutorials/" + slug + ".md";
+  const sha = await fileSha(env, path);
+  if (!sha) throw new HttpError(404, "That tutorial does not exist.");
+
+  const result = await deleteFile(env, path, "Delete tutorial: " + slug, sha);
+  return jsonResponse(request, env, {
+    status: "deleted",
     path,
     commitUrl: result && result.commit ? result.commit.html_url : null,
   });
@@ -359,6 +431,8 @@ export default {
       if (path === "/callback" && request.method === "GET") return await handleCallback(request, env);
       if (path === "/me" && request.method === "GET") return await handleMe(request, env);
       if (path === "/publish" && request.method === "POST") return await handlePublish(request, env);
+      if (path === "/posts" && request.method === "GET") return await handlePosts(request, env);
+      if (path === "/delete" && request.method === "POST") return await handleDelete(request, env);
       if (path === "/upload" && request.method === "POST") return await handleUpload(request, env);
       return jsonResponse(request, env, { error: "Not found." }, 404);
     } catch (error) {
