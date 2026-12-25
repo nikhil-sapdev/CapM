@@ -41,8 +41,17 @@
 
       <section id="editorView" hidden>
         <div class="card">
-          <h1>New tutorial</h1>
-          <p class="lead">Fill the fields, check the preview, then publish.</p>
+          <div class="list-head">
+            <h2>Your tutorials</h2>
+            <button class="ghost" id="refreshButton" type="button">Refresh</button>
+          </div>
+          <div id="postsStatus" class="status"></div>
+          <ul id="postList" class="posts"></ul>
+        </div>
+
+        <div class="card" id="formCard">
+          <h1 id="formTitle">New tutorial</h1>
+          <p class="lead" id="formLead">Fill the fields, check the preview, then publish.</p>
           <form id="postForm">
             <div class="row">
               <div style="flex: 3 1 320px">
@@ -57,6 +66,7 @@
             <label for="postSlug">Page address</label>
             <input id="postSlug" type="text" placeholder="my-first-post" spellcheck="false">
             <p class="small" id="slugHint"></p>
+            <p class="small" id="deleteHint" hidden>To remove this tutorial, use the Delete button in the list above.</p>
             <label for="postDescription">Description</label>
             <textarea id="postDescription" rows="2" maxlength="300"></textarea>
             <label for="postTopics">Topics</label>
@@ -80,8 +90,8 @@
 
             <div class="publish-row">
               <button class="primary" id="publishButton" type="submit">Publish</button>
-              <button class="ghost" id="newButton" type="button">Clear</button>
-              <span class="small">Publishes to <code>main</code>. The site goes live in about a minute.</span>
+              <button class="ghost" id="newButton" type="button">New tutorial</button>
+              <span class="small">Saves to <code>main</code>. The site goes live in about a minute.</span>
             </div>
           </form>
           <div id="publishStatus" class="status"></div>
