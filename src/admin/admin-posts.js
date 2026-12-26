@@ -26,7 +26,7 @@ export function initPosts(options) {
     if (!items.length) {
       var empty = document.createElement("li");
       empty.className = "post empty";
-      empty.textContent = loading ? "Loading..." : "No tutorials yet. Write one below.";
+      empty.textContent = loading ? "Loading..." : "No tutorials yet. Press New tutorial.";
       list.appendChild(empty);
       return;
     }
