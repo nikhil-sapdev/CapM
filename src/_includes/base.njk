@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% if title and title != "Tutorials" %}{{ title | escape }} | {% endif %}SAP CAPM Tutorials</title>
     {% if description %}<meta name="description" content="{{ description | escape }}">{% endif %}
-    <meta name="theme-color" content="#12344d">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="preload" href="{{ '/assets/fonts/geist-latin-wght.woff2' | url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/site.css' | url }}">
     <link rel="stylesheet" href="{{ '/assets/article.css' | url }}">
     <script src="{{ '/assets/site-nav.js' | url }}" defer></script>
@@ -18,19 +19,20 @@
     <a class="skip" href="#content">Skip to the content</a>
     <header class="top">
       <div class="top-inner">
-        <a class="brand" href="{{ '/' | url }}">SAP CAPM Tutorials</a>
+        <a class="brand" href="{{ '/' | url }}">CapM</a>
         <nav class="nav" aria-label="Main">
           <a class="button" href="{{ '/' | url }}">Home</a>
-          <a class="button" id="accountLink" href="{{ '/admin/' | url }}">Sign in</a>
+          <a class="button primary" id="accountLink" href="{{ '/admin/' | url }}">Sign in</a>
         </nav>
       </div>
     </header>
-    <main id="content" class="container">
+    <main id="content">
       {{ content | safe }}
     </main>
     <footer class="site">
       <div class="container">
         <p>SAP Cloud Application Programming Model tutorials. Published with GitHub Pages.</p>
+        <p><a href="{{ '/admin/' | url }}">Write a tutorial</a></p>
       </div>
     </footer>
   </body>
