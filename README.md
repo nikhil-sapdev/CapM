@@ -25,41 +25,6 @@ Cloudflare Worker. The GitHub write token is a Worker secret, so it never
 reaches the browser and it is not in this repository. All of this uses free
 plans. No card is needed.
 
-### One-time setup
-
-Two accounts are enough: GitHub and Cloudflare (free plan).
-
-These steps use only the Cloudflare web page. You do not need a command line.
-
-1. **Make a GitHub token.** Open
-   <https://github.com/settings/personal-access-tokens/new>. Pick only the
-   `nikhil-sapdev/CapM` repository and give it **Contents: Read and write**.
-   Copy the token. You will paste it in step 4.
-2. **Make a GitHub OAuth App.** Open
-   <https://github.com/settings/developers> → **New OAuth App**. Set the
-   homepage to `https://nikhil-sapdev.github.io/CapM/`. Set the callback URL to
-   `https://capm-admin.nikhil-nonwork.workers.dev/callback`. Copy the **Client
-   ID** and make a **Client secret**.
-3. **Make the Worker.** In <https://dash.cloudflare.com/> open **Workers &
-   Pages** → **Create** → **Worker**. Give it the name `capm-admin`, then press
-   **Deploy**. Open **Edit code**, delete what is there, paste all of
-   `worker/index.js`, and press **Deploy** again. Copy the address it shows.
-4. **Add the values.** In the Worker open **Settings** → **Variables and
-   Secrets** and add six values:
-
-   | Name | Kind | Value |
-   | --- | --- | --- |
-   | `GITHUB_TOKEN` | Secret | The token from step 1. |
-   | `GITHUB_CLIENT_SECRET` | Secret | The secret from step 2. |
-   | `SESSION_SECRET` | Secret | Any long random text of your own. |
-   | `GITHUB_CLIENT_ID` | Text | The Client ID from step 2. |
-   | `ALLOWED_GITHUB_LOGINS` | Text | Your GitHub name, `nikhil-sapdev`. |
-   | `ALLOWED_ORIGINS` | Text | `https://nikhil-sapdev.github.io` |
-
-   Save, then press **Deploy** once more.
-5. **Point the page at the Worker.** Put the Worker address in
-   `src/admin/admin-config.js`, then push to `main`.
-
 ### Publish a post
 
 Fill the title, date, page address, description, topics and body. The **Write**
@@ -95,12 +60,5 @@ That file uses fake GitHub answers and needs no account.
 
 ## GitHub Pages
 
-In the repository's **Settings → Pages**, select **GitHub Actions** as the
-build and deployment source. The workflow deploys on every push to `main` and
-can also be run manually from the Actions tab. The site is available at
+The workflow deploys the site on every push to `main`. The site is available at
 <https://nikhil-sapdev.github.io/CapM/>.
-
-If the repository is renamed or moved, update the `pathPrefix` in
-`eleventy.config.js`, the `OWNER`, `REPO` and `SITE` values in
-`src/admin/admin.js`, the same values at the top of `worker/index.js`, and the
-URLs above.
