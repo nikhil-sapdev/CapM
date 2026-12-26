@@ -12,7 +12,7 @@
 
   var seen = {};
   var items = [];
-  var headings = article.querySelectorAll("h2, h3");
+  var headings = article.querySelectorAll("h2, h3, h4, h5, h6");
   Array.prototype.forEach.call(headings, function (heading) {
     var id = heading.id || slug(heading.textContent) || "section";
     if (heading.id) {
@@ -26,7 +26,7 @@
       }
       heading.id = id;
     }
-    items.push({ id: heading.id, text: heading.textContent, level: heading.tagName === "H2" ? 2 : 3 });
+    items.push({ id: heading.id, text: heading.textContent, level: Number(heading.tagName.slice(1)) });
   });
 
   var toc = document.getElementById("toc");
@@ -44,6 +44,31 @@
     toc.hidden = false;
     toc.classList.add("is-visible");
 
+    // The Contents button for phones. It opens and closes the list.
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    toggle.id = "tocToggle";
+    toggle.setAttribute("aria-controls", "toc");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.textContent = "Contents";
+    toc.parentNode.insertBefore(toggle, toc);
+
+    function setOpen(open) {
+      toc.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    Array.prototype.forEach.call(list.querySelectorAll("a"), function (link) {
+      link.addEventListener("click", function () {
+        if (window.matchMedia("(max-width: 1023px)").matches) setOpen(false);
+      });
+    });
+
     if ("IntersectionObserver" in window) {
       var links = {};
       Array.prototype.forEach.call(list.querySelectorAll("a"), function (link) {
@@ -56,7 +81,7 @@
             links[id].classList.toggle("is-active", id === entry.target.id);
           });
         });
-      }, { rootMargin: "-80px 0px -70% 0px" });
+      }, { rootMargin: "-96px 0px -65% 0px" });
       Array.prototype.forEach.call(headings, function (heading) {
         observer.observe(heading);
       });
