@@ -29,29 +29,9 @@ main > .article { max-width: var(--wrap); margin: 0 auto; padding: 40px 16px 88p
 .byline-name { margin: 0; font-size: 14px; font-weight: 500; }
 .byline-meta { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 
-/* Body: 740px reading column, contents list at the left on wide screens. */
+/* Body: 740px reading column. The contents list styles are in toc.css. */
 .article-body {
   position: relative; max-width: var(--read); margin: 0 auto; padding-top: 36px;
-}
-
-.toc { display: none; font-size: 13px; }
-.toc-title {
-  margin: 0 0 12px; color: var(--muted); font-size: 11px; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase;
-}
-.toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; border-left: 1px solid var(--line); }
-.toc a {
-  display: block; margin-left: -1px; padding-left: 12px;
-  border-left: 1px solid transparent; color: var(--muted); line-height: 1.4;
-}
-.toc a:hover, .toc a.is-active { border-left-color: var(--ink); color: var(--ink); text-decoration: none; }
-.toc .toc-3 { padding-left: 8px; font-size: 12px; }
-
-@media (min-width: 1200px) {
-  .toc.is-visible {
-    display: block; position: sticky; top: 96px; float: left;
-    width: 170px; margin-left: -186px;
-  }
 }
 
 /* Reading text: serif, roomy lines, plain soft code. */
@@ -64,12 +44,14 @@ main > .article { max-width: var(--wrap); margin: 0 auto; padding: 40px 16px 88p
 .prose > :first-child { margin-top: 0; }
 .prose > * + * { margin-top: 1.5em; }
 
-.prose h2, .prose h3 { scroll-margin-top: 96px; }
+.prose h2, .prose h3, .prose h4, .prose h5, .prose h6 { scroll-margin-top: 96px; }
 .prose h2 {
   margin-top: 1.9em; font-size: 1.6em; font-weight: 700;
   line-height: 1.2; letter-spacing: -0.02em;
 }
 .prose h3 { margin-top: 1.7em; font-size: 1.2em; font-weight: 600; line-height: 1.3; }
+.prose h4 { margin-top: 1.6em; font-size: 1.05em; font-weight: 700; line-height: 1.35; }
+.prose h5, .prose h6 { margin-top: 1.5em; font-size: 1em; font-weight: 700; line-height: 1.4; }
 .prose ul, .prose ol { padding-left: 1.4em; }
 .prose li + li { margin-top: 0.4em; }
 .prose strong { font-weight: 600; }
@@ -122,3 +104,4 @@ main > .article { max-width: var(--wrap); margin: 0 auto; padding: 40px 16px 88p
 .token.atrule, .token.attr-value, .token.keyword { color: #ff7b72; }
 .token.function, .token.class-name { color: #d2a8ff; }
 .token.regex, .token.important, .token.variable { color: #ffa657; }
+
