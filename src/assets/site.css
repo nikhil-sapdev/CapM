@@ -1,5 +1,4 @@
-/* Chunk 1 of the Medium design: fonts, colours, header and footer.
-   Page layouts (home, article, admin) come in the next chunks. */
+/* Fonts, colours, header and footer. */
 
 @font-face {
   font-family: "Geist";
@@ -49,7 +48,7 @@
   --bg: #ffffff;
   --soft: #f2f2f2;
   --destructive: #b3261e;
-  /* Shim for article.css, replaced in chunk 3. */
+  /* Shim for article.css. */
   --brand: #242424;
   --radius: 4px;
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -177,25 +176,61 @@ a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-under
 
 .empty { color: var(--muted); }
 
-/* Temporary card styles. The home page uses these until chunk 2. */
+/* Home page: one heading block, then a plain list of rows. */
 
-.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 22px;
+.home .hero { padding: 8px 0 28px; }
+.home .hero h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
-.card h2 { margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.25; }
-.card p { margin: 0; color: var(--muted); }
-.card-meta {
+.home .lead {
+  margin: 12px 0 0;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.story { padding: 26px 0; }
+.story + .story { border-top: 1px solid var(--line); }
+.story h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.story h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.story-excerpt {
+  margin: 6px 0 0;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.story-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 12px;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 14px;
   color: var(--muted);
   font-size: 13px;
+}
+.story-meta .chip:first-of-type { margin-left: auto; }
+@media (max-width: 639px) {
+  .story-meta .chip:first-of-type { margin-left: 0; }
 }
 
 /* Footer: white, one grey line, small grey text. */
