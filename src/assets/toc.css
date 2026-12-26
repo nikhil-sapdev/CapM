@@ -1,0 +1,57 @@
+/* The contents list on a tutorial page.
+   A phone opens it under a Contents button. From 1024px it sits at the left. */
+
+.toc-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; margin: 0 0 6px; padding: 11px 14px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+}
+.toc-toggle::after { content: "+"; color: var(--muted); font-size: 17px; line-height: 1; }
+.toc-toggle[aria-expanded="true"]::after { content: "\2013"; }
+
+.toc { display: none; font-size: 13px; }
+
+@media (max-width: 1023px) {
+  .toc.is-open {
+    display: block; margin: 6px 0 26px; padding: 14px 16px;
+    border: 1px solid var(--line); border-radius: 8px;
+  }
+  .toc.is-open ul { border-left: 0; gap: 4px; }
+  .toc.is-open a { margin-left: 0; padding: 5px 0; border-left: 0; }
+  .toc.is-open a.is-active { color: var(--ink); font-weight: 500; }
+}
+
+.toc-title {
+  margin: 0 0 12px; color: var(--muted); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.toc ul {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 8px; border-left: 1px solid var(--line);
+}
+.toc a {
+  display: block; margin-left: -1px; padding-left: 12px;
+  border-left: 1px solid transparent; color: var(--muted); line-height: 1.4;
+}
+.toc a:hover, .toc a.is-active { border-left-color: var(--ink); color: var(--ink); text-decoration: none; }
+.toc .toc-3 { padding-left: 8px; font-size: 12px; }
+.toc .toc-4 { padding-left: 18px; font-size: 12px; }
+.toc .toc-5, .toc .toc-6 { padding-left: 28px; font-size: 12px; }
+
+/* Laptops get the list on the left. The text column narrows a little to make room. */
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .article-body { max-width: 636px; }
+}
+@media (min-width: 1024px) {
+  .toc-toggle { display: none; }
+  .toc.is-visible {
+    display: block; position: sticky; top: 96px; float: left;
+    width: 140px; margin-left: -156px;
+    max-height: calc(100vh - 128px); overflow: auto;
+  }
+}
+@media (min-width: 1200px) {
+  .toc.is-visible { width: 176px; margin-left: -192px; }
+}
