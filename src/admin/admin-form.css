@@ -1,17 +1,49 @@
 /* The editor form on the admin page. Loaded after admin.css. */
 
 .card + .card { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Toolbar: the form name, the write and preview switch, and the new button. */
+
+.editor-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 22px; }
 #formTitle {
-  margin: 0 0 6px;
+  flex: 1 1 100%;
+  margin: 0;
   font-family: var(--serif);
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-.lead { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+.bar-tabs { display: flex; gap: 6px; margin-left: auto; }
+.bar-tabs button {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+.bar-tabs button:hover { color: var(--ink); }
+.bar-tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
+#formLead { flex: 1 1 100%; margin: 0; }
+
+/* Fields. The page address, date, topics and description sit in the publish dialog. */
+
 label {
   display: block;
-  margin: 18px 0 6px;
+  margin: 16px 0 6px;
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
@@ -34,23 +66,44 @@ input[type="text"]:focus, input[type="date"]:focus, textarea:focus {
   border-color: var(--ink);
 }
 textarea { resize: vertical; min-height: 84px; }
-.body-text { min-height: 340px; font-family: var(--mono); font-size: 14px; line-height: 1.6; }
-.row { display: flex; gap: 12px; flex-wrap: wrap; }
-.row > * { flex: 1 1 220px; }
-.row .narrow { flex: 0 1 170px; }
 .small { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
-.tabs { display: flex; gap: 24px; margin-top: 26px; border-bottom: 1px solid var(--line); }
-.tabs button {
-  padding: 8px 0 12px;
-  margin-bottom: -1px;
+
+/* The title and the body look like a story page: serif, no box. */
+
+#postTitle {
+  width: 100%;
+  padding: 0;
   border: 0;
-  border-bottom: 2px solid transparent;
   background: none;
-  color: var(--muted);
-  font-size: 14px;
-  cursor: pointer;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
-.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+#postBody {
+  width: 100%;
+  min-height: 52vh;
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.7;
+}
+#postTitle:focus, #postBody:focus { outline: none; border-color: transparent; }
+#postTitle::placeholder, #postBody::placeholder { color: #a3a3a3; }
+@media (min-width: 640px) {
+  #formTitle { flex: 0 0 auto; }
+  #postTitle { font-size: 38px; }
+  #postBody { font-size: 19px; }
+}
+
+/* Status lines, the image drop box and the action row. */
+
 .status { display: none; margin-top: 16px; padding: 10px 12px; border-radius: 6px; font-size: 14px; }
 .status.show { display: block; }
 .status.ok { background: #e9f6ec; color: #1e6b34; }
@@ -64,7 +117,7 @@ textarea { resize: vertical; min-height: 84px; }
 .preview code { background: var(--soft); padding: 1px 4px; border-radius: 4px; font-size: 0.9em; }
 .preview pre code { background: none; padding: 0; }
 .drop {
-  margin-top: 14px;
+  margin-top: 20px;
   padding: 16px;
   border: 1px dashed var(--input);
   border-radius: 4px;
