@@ -13,6 +13,7 @@ import {
 } from "./admin-lib.js";
 import { initEditor } from "./admin-editor.js";
 import { initPosts } from "./admin-posts.js";
+import { initPublishDialog } from "./admin-publish.js";
 
 var posts = null;
 
@@ -38,6 +39,7 @@ async function boot() {
   }
 
   editor.wire();
+  initPublishDialog();
 
   el("signOutButton").addEventListener("click", function () {
     setSession("");
