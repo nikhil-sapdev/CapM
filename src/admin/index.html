@@ -45,23 +45,26 @@
       </section>
 
       <section id="editorView" hidden>
-        <div class="card">
+        <div id="listScreen">
           <div class="list-head">
             <h1>Your tutorials</h1>
-            <button class="ghost" id="refreshButton" type="button">Refresh</button>
+            <div class="list-actions">
+              <button class="ghost" id="refreshButton" type="button">Refresh</button>
+              <button class="primary" id="newButton" type="button">New tutorial</button>
+            </div>
           </div>
           <div id="postsStatus" class="status"></div>
           <ul id="postList" class="posts"></ul>
         </div>
 
-        <div class="card" id="formCard">
+        <div id="formScreen" hidden>
+          <button class="back-link" id="backButton" type="button">← All tutorials</button>
           <div class="editor-bar">
             <h1 id="formTitle">New tutorial</h1>
             <div class="bar-tabs" role="tablist">
               <button id="writeTab" type="button" role="tab" aria-selected="true">Write</button>
               <button id="previewTab" type="button" role="tab" aria-selected="false">Preview</button>
             </div>
-            <button class="ghost" id="newButton" type="button">New</button>
             <p class="small" id="formLead">Fill the fields, check the preview, then publish.</p>
           </div>
 
