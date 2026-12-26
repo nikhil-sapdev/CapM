@@ -34,6 +34,21 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # The font files are binary, so the build downloads them.
+      # They are the same files as the local copies in src/assets/fonts.
+      - name: Add the font files
+        run: |
+          base="https://cdn.jsdelivr.net/npm/@fontsource"
+          curl -fsSL --create-dirs -o src/assets/fonts/geist-latin-wght.woff2 \
+            "${base}-variable/geist@5/files/geist-latin-wght-normal.woff2"
+          curl -fsSL -o src/assets/fonts/source-serif-4-latin-400.woff2 \
+            "${base}/source-serif-4@5/files/source-serif-4-latin-400-normal.woff2"
+          curl -fsSL -o src/assets/fonts/source-serif-4-latin-400-italic.woff2 \
+            "${base}/source-serif-4@5/files/source-serif-4-latin-400-italic.woff2"
+          curl -fsSL -o src/assets/fonts/source-serif-4-latin-600.woff2 \
+            "${base}/source-serif-4@5/files/source-serif-4-latin-600-normal.woff2"
+          curl -fsSL -o src/assets/fonts/source-serif-4-latin-700.woff2 \
+            "${base}/source-serif-4@5/files/source-serif-4-latin-700-normal.woff2"
       - run: npm ci
       - run: npm run build
       - uses: actions/configure-pages@v5.0.0
