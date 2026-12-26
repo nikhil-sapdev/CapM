@@ -41,9 +41,25 @@ main { max-width: 840px; margin: 0 auto; padding: 40px 16px 96px; }
 .back { display: inline-block; margin-top: 36px; color: var(--muted); font-size: 14px; }
 .back:hover { color: var(--ink); text-decoration: none; }
 
+/* One section at a time: the tutorial list, or the editor. */
+
+button.back-link {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+button.back-link:hover { color: var(--ink); }
+
 /* Tutorial list: a plain list with grey lines. */
 
-.list-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; }
+.list-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .list-head h1 {
   margin: 0;
   font-family: var(--serif);
