@@ -1,6 +1,6 @@
 /* The editor form on the admin page. Loaded after admin.css. */
 
-.card + .card { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
+#formScreen { margin-top: 4px; }
 
 .sr-only {
   position: absolute;
@@ -14,7 +14,7 @@
   border: 0;
 }
 
-/* Toolbar: the form name, the write and preview switch, and the new button. */
+/* Toolbar: the form name, the write and preview switch. */
 
 .editor-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 22px; }
 #formTitle {
