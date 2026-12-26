@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../assets/site.css">
     <link rel="stylesheet" href="./admin.css">
     <link rel="stylesheet" href="./admin-form.css">
+    <link rel="stylesheet" href="./admin-dialog.css">
   </head>
   <body>
     <header class="top">
@@ -54,36 +55,22 @@
         </div>
 
         <div class="card" id="formCard">
-          <h1 id="formTitle">New tutorial</h1>
-          <p class="lead" id="formLead">Fill the fields, check the preview, then publish.</p>
-          <form id="postForm">
-            <div class="row">
-              <div style="flex: 3 1 320px">
-                <label for="postTitle">Title</label>
-                <input id="postTitle" type="text" required>
-              </div>
-              <div class="narrow">
-                <label for="postDate">Date</label>
-                <input id="postDate" type="date" required>
-              </div>
-            </div>
-            <label for="postSlug">Page address</label>
-            <input id="postSlug" type="text" placeholder="my-first-post" spellcheck="false">
-            <p class="small" id="slugHint"></p>
-            <p class="small" id="deleteHint" hidden>To remove this tutorial, use the Delete button in the list above.</p>
-            <label for="postDescription">Description</label>
-            <textarea id="postDescription" rows="2" maxlength="300"></textarea>
-            <label for="postTopics">Topics</label>
-            <input id="postTopics" type="text" placeholder="cap, cds, deployment" spellcheck="false">
-            <p class="small">Separate topics with commas. Topics show under the title on the tutorial list.</p>
-
-            <div class="tabs" role="tablist">
+          <div class="editor-bar">
+            <h1 id="formTitle">New tutorial</h1>
+            <div class="bar-tabs" role="tablist">
               <button id="writeTab" type="button" role="tab" aria-selected="true">Write</button>
               <button id="previewTab" type="button" role="tab" aria-selected="false">Preview</button>
             </div>
+            <button class="ghost" id="newButton" type="button">New</button>
+            <p class="small" id="formLead">Fill the fields, check the preview, then publish.</p>
+          </div>
+
+          <form id="postForm">
+            <label class="sr-only" for="postTitle">Title</label>
+            <input id="postTitle" class="title-input" type="text" placeholder="Title" spellcheck="true">
             <div id="writePane">
-              <label for="postBody">Body (Markdown)</label>
-              <textarea id="postBody" class="body-text" spellcheck="true"></textarea>
+              <label class="sr-only" for="postBody">Body</label>
+              <textarea id="postBody" class="body-text" spellcheck="true" placeholder="Tell your tutorial. Use Markdown: ## for a heading, ``` for code."></textarea>
               <div class="drop" id="dropZone">
                 Drop an image here, paste one, or
                 <button class="ghost" id="imageButton" type="button">choose a file</button>
@@ -92,9 +79,17 @@
             </div>
             <div id="previewPane" class="preview" hidden></div>
 
+            <div id="pageFields" hidden>
+              <input id="postSlug" type="text" placeholder="my-first-post" spellcheck="false">
+              <p class="small" id="slugHint"></p>
+              <p class="small" id="deleteHint" hidden>To remove this tutorial, use the Delete button in the list above.</p>
+              <input id="postDate" type="date">
+              <input id="postTopics" type="text" placeholder="cap, cds, deployment" spellcheck="false">
+              <textarea id="postDescription" rows="2" maxlength="300"></textarea>
+            </div>
+
             <div class="publish-row">
               <button class="primary" id="publishButton" type="submit">Publish</button>
-              <button class="ghost" id="newButton" type="button">New tutorial</button>
               <span class="small">Saves to <code>main</code>. The site goes live in about a minute.</span>
             </div>
           </form>
