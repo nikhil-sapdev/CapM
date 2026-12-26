@@ -3,42 +3,89 @@ layout: base.njk
 ---
 <article class="article">
   <header class="article-head">
-    <p class="eyebrow">Tutorial</p>
+    {% if topics %}
+      <div class="chips">
+        {% for topic in topics %}<span class="chip">{{ topic | escape }}</span>{% endfor %}
+      </div>
+    {% endif %}
     <h1>{{ title | escape }}</h1>
     {% if description %}<p class="lead">{{ description | escape }}</p>{% endif %}
-    <div class="meta">
-      {% if date %}<time datetime="{{ date | isoDate }}">{{ date | shortDate }}</time>{% endif %}
-      <span class="dot" aria-hidden="true">•</span>
-      <span>{{ content | readTime }} min read</span>
-      {% if topics %}
-        <span class="chips">
-          {% for topic in topics %}<span class="chip">{{ topic | escape }}</span>{% endfor %}
-        </span>
-      {% endif %}
+
+    <div class="byline">
+      <span class="avatar" aria-hidden="true">NS</span>
+      <div class="byline-text">
+        <p class="byline-name">Nikhil Sapdev</p>
+        <p class="byline-meta">
+          {% if date %}<time datetime="{{ date | isoDate }}">{{ date | shortDate }}</time><span aria-hidden="true"> · </span>{% endif %}
+          <span>{{ content | readTime }} min read</span>
+        </p>
+      </div>
     </div>
   </header>
 
-  <div class="article-grid">
+  <div class="article-body">
     <nav class="toc" id="toc" aria-label="On this page" hidden>
       <p class="toc-title">On this page</p>
       <ul></ul>
     </nav>
-    <div class="prose">
-      {{ content | safe }}
-    </div>
 
-    <div class="clap-bar" data-clap="{{ page.fileSlug }}" data-endpoint="https://capm-admin.nikhil-nonwork.workers.dev">
-      <button class="clap-button" type="button" aria-label="Clap for this tutorial">
-        <svg class="clap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 11V6a2 2 0 0 0-4 0v5"></path>
-          <path d="M14 10V4a2 2 0 0 0-4 0v2"></path>
-          <path d="M10 10.5V6a2 2 0 0 0-4 0v8"></path>
-          <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
-        </svg>
-        <span class="clap-count">Clap</span>
-      </button>
+    <div class="article-main">
+      <div class="prose">
+        {{ content | safe }}
+      </div>
+
+      {% if topics %}
+        <div class="chips article-topics">
+          {% for topic in topics %}<span class="chip">{{ topic | escape }}</span>{% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="clap-bar" data-clap="{{ page.fileSlug }}" data-endpoint="https://capm-admin.nikhil-nonwork.workers.dev">
+        <button class="clap-button" type="button" aria-label="Clap for this tutorial">
+          <svg class="clap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 11V6a2 2 0 0 0-4 0v5"></path>
+            <path d="M14 10V4a2 2 0 0 0-4 0v2"></path>
+            <path d="M10 10.5V6a2 2 0 0 0-4 0v8"></path>
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+          </svg>
+          <span class="clap-count">Clap</span>
+        </button>
+      </div>
+
+      <div class="article-foot">
+        <section class="written-by">
+          <span class="avatar" aria-hidden="true">NS</span>
+          <div>
+            <p class="foot-label">Written by</p>
+            <p class="written-name">Nikhil Sapdev</p>
+            <p class="written-bio">Notes and tutorials about the SAP Cloud Application Programming Model.</p>
+          </div>
+        </section>
+
+        {% if collections.tutorial.length > 1 %}
+        {% set shown = 0 %}
+        <section class="more">
+          <h2>More from SAP CAPM Tutorials</h2>
+          <ul class="feed">
+            {% for tutorial in collections.tutorial | reverse %}
+              {% if tutorial.url != page.url and shown < 2 %}
+              {% set shown = shown + 1 %}
+              <li class="story">
+                <h3><a href="{{ tutorial.url | url }}">{{ tutorial.data.title | escape }}</a></h3>
+                {% if tutorial.data.description %}<p class="story-excerpt">{{ tutorial.data.description | escape }}</p>{% endif %}
+                <div class="story-meta">
+                  {% if tutorial.date %}<time datetime="{{ tutorial.date | isoDate }}">{{ tutorial.date | shortDate }}</time>{% endif %}
+                  <span>{{ tutorial.templateContent | readTime }} min read</span>
+                </div>
+              </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+
+        <p class="post-footer"><a href="{{ '/' | url }}">← All tutorials</a></p>
+      </div>
     </div>
   </div>
-
-  <p class="post-footer"><a href="{{ '/' | url }}">← All tutorials</a></p>
 </article>
