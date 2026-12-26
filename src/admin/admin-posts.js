@@ -85,7 +85,7 @@ export function initPosts(options) {
       render();
       handleAuthError(error);
       if (error && error.status === 404) {
-        showStatus(status, "err", "The server does not know /posts yet. Put the new worker/index.js in Cloudflare, deploy it, then press Refresh.");
+        showStatus(status, "err", "The server did not find the tutorial list.");
       } else {
         showStatus(status, "err", "Cannot load the tutorials: " + errorText(error));
       }
