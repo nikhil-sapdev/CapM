@@ -17,6 +17,14 @@ import { initPublishDialog } from "./admin-publish.js";
 
 var posts = null;
 
+// The page shows one section at a time: the list, or the editor.
+function showScreen(name) {
+  var list = name === "list";
+  el("listScreen").hidden = !list;
+  el("formScreen").hidden = list;
+  window.scrollTo(0, 0);
+}
+
 var editor = initEditor({
   onChanged: function (slug) {
     if (!posts) return;
@@ -26,7 +34,10 @@ var editor = initEditor({
 });
 
 posts = initPosts({
-  onEdit: function (post) { editor.startEditing(post); },
+  onEdit: function (post) {
+    showScreen("form");
+    editor.startEditing(post);
+  },
   onDeleted: function () { editor.resetForm(); },
 });
 
@@ -40,6 +51,21 @@ async function boot() {
 
   editor.wire();
   initPublishDialog();
+
+  el("backButton").addEventListener("click", function () {
+    showScreen("list");
+  });
+
+  // The New tutorial button stays in the list. The editor resets the form for it.
+  el("listScreen").addEventListener("click", function (event) {
+    if (!event.target.closest || !event.target.closest("#newButton")) return;
+    event.stopPropagation();
+    event.preventDefault();
+    if (!confirm("Start a new tutorial? Text that is not published is lost.")) return;
+    editor.resetForm();
+    showScreen("form");
+    el("postTitle").focus();
+  }, true);
 
   el("signOutButton").addEventListener("click", function () {
     setSession("");
