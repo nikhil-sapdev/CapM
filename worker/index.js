@@ -434,6 +434,18 @@ async function handleUpload(request, env) {
   });
 }
 
+// Lists the uploaded images, so the page can find the ones no post uses.
+async function handleUploads(request, env) {
+  await requireAuthor(request, env);
+  const listing = await github(env, contentsPath("src/assets/uploads") + "?ref=" + BRANCH);
+  const files = Array.isArray(listing)
+    ? listing.filter((item) => item.type === "file" && /\.(png|jpg|jpeg|gif|webp|svg)$/i.test(item.name))
+    : [];
+  return jsonResponse(request, env, {
+    files: files.map((file) => ({ name: file.name, size: file.size || 0 })),
+  });
+}
+
 function isUploadPath(value) {
   return /^src\/assets\/uploads\/[a-z0-9][a-z0-9.-]{0,80}\.(png|jpg|jpeg|gif|webp|svg)$/.test(value);
 }
@@ -546,6 +558,7 @@ export default {
       if (path === "/posts" && request.method === "GET") return await handlePosts(request, env);
       if (path === "/delete" && request.method === "POST") return await handleDelete(request, env);
       if (path === "/upload" && request.method === "POST") return await handleUpload(request, env);
+      if (path === "/uploads" && request.method === "GET") return await handleUploads(request, env);
       if (path === "/delete-file" && request.method === "POST") return await handleDeleteFile(request, env);
       if (path === "/claps" && request.method === "GET") return await handleClapCount(request, env);
       if (path === "/clap" && request.method === "POST") return await handleClap(request, env);
