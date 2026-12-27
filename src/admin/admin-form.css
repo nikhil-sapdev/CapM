@@ -129,6 +129,22 @@ textarea { resize: vertical; min-height: 84px; }
 .drop.over { border-color: var(--ink); background: var(--soft); color: var(--ink); }
 .drop .ghost { text-decoration: underline; text-underline-offset: 3px; }
 .publish-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+
+/* The files panel: the images the text uses, each with a Remove button. */
+
+.files { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; }
+.files-title {
+  margin: 0 0 8px; color: var(--muted); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.files-list { list-style: none; margin: 0; padding: 0; }
+.files-list .file { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+.files-list .file.empty { color: var(--muted); font-size: 14px; }
+.file-name {
+  flex: 1 1 auto; min-width: 0; font-family: var(--mono); font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.files .small { margin: 8px 0 0; }
 .publish-row .small { margin: 0; }
 code { word-break: break-word; }
 [hidden] { display: none !important; }
