@@ -1,10 +1,11 @@
 // Cloudflare Worker for the CapM tutorial admin.
 //
-// It does four jobs:
+// It does five jobs:
 //   1. GitHub sign-in. The page sends you to /login, GitHub confirms who you are.
 //   2. A short signed session ticket for the browser. It is not a GitHub token.
 //   3. List, publish, change or delete a tutorial, and upload an image.
-//   4. The GitHub token stays here as a secret.
+//   4. Count reader claps. No sign-in. The numbers live in a D1 database.
+//   5. The GitHub token stays here as a secret.
 
 const OWNER = "nikhil-sapdev";
 const REPO = "CapM";
@@ -14,6 +15,8 @@ const SESSION_DAYS = 7;
 const MAX_CONTENT_CHARS = 200000;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const MAX_BODY_BYTES = 12 * 1024 * 1024;
+const MAX_CLAPS_PER_READER = 50;
+const READER_RE = /^[a-z0-9]{16,64}$/;
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -58,9 +61,23 @@ function list(value) {
     .filter((item) => item !== "");
 }
 
+function siteOrigins(env) {
+  return list(env.ALLOWED_ORIGINS).map((item) => item.replace(/\/+$/, ""));
+}
+
+// A browser sends an Origin header. Refuse a page on another site.
+// This does not stop a script, but it stops a copy of the page on a bad site.
+function checkSiteOrigin(request, env) {
+  const origin = request.headers.get("origin") || "";
+  if (!origin) return;
+  const allowed = siteOrigins(env);
+  if (allowed.includes("*") || allowed.includes(origin.replace(/\/+$/, ""))) return;
+  throw new HttpError(403, "This site is not allowed to send claps.");
+}
+
 function corsHeaders(request, env) {
   const origin = request.headers.get("origin") || "";
-  const allowed = list(env.ALLOWED_ORIGINS).map((item) => item.replace(/\/+$/, ""));
+  const allowed = siteOrigins(env);
   const allowAll = allowed.includes("*");
   return {
     "access-control-allow-origin": allowAll ? origin || "*" : allowed.includes(origin) ? origin : allowed[0] || "",
@@ -417,6 +434,101 @@ async function handleUpload(request, env) {
   });
 }
 
+function isUploadPath(value) {
+  return /^src\/assets\/uploads\/[a-z0-9][a-z0-9.-]{0,80}\.(png|jpg|jpeg|gif|webp|svg)$/.test(value);
+}
+
+// Deletes one uploaded image. The editor uses this for a wrong file.
+async function handleDeleteFile(request, env) {
+  await requireAuthor(request, env);
+  const data = await readJson(request);
+  const path = String(data.path || "").trim().toLowerCase();
+  if (!isUploadPath(path)) throw new HttpError(400, "That file path is not valid.");
+
+  const sha = await fileSha(env, path);
+  if (!sha) throw new HttpError(404, "That file does not exist.");
+
+  const name = path.split("/").pop();
+  const result = await deleteFile(env, path, "Delete image: " + name, sha);
+  return jsonResponse(request, env, {
+    status: "deleted",
+    path,
+    commitUrl: result && result.commit ? result.commit.html_url : null,
+  });
+}
+
+/* ---- claps ---- */
+
+function requireDb(env) {
+  if (!env.DB) {
+    throw new HttpError(503, "Claps are not set up yet. The Worker has no D1 database called DB.");
+  }
+  return env.DB;
+}
+
+function clapSlug(request) {
+  const url = new URL(request.url);
+  const slug = String(url.searchParams.get("slug") || "").trim();
+  if (!isSlug(slug)) throw new HttpError(400, "The page address is not valid.");
+  return slug;
+}
+
+async function clapTotal(db, slug) {
+  const row = await db.prepare("SELECT total FROM clap_totals WHERE slug = ?").bind(slug).first();
+  return (row && Number(row.total)) || 0;
+}
+
+async function handleClapCount(request, env) {
+  const slug = clapSlug(request);
+  const db = requireDb(env);
+  return jsonResponse(request, env, { slug, total: await clapTotal(db, slug) });
+}
+
+async function handleClap(request, env) {
+  checkSiteOrigin(request, env);
+  const data = await readJson(request);
+  const slug = String(data.slug || "").trim();
+  const reader = String(data.reader || "").trim().toLowerCase();
+  const count = Math.max(1, Math.min(Math.floor(Number(data.count) || 1), MAX_CLAPS_PER_READER));
+
+  if (!isSlug(slug)) throw new HttpError(400, "The page address is not valid.");
+  if (!READER_RE.test(reader)) throw new HttpError(400, "The reader id is not valid.");
+
+  const db = requireDb(env);
+  const row = await db
+    .prepare("SELECT n FROM clap_readers WHERE slug = ? AND reader = ?")
+    .bind(slug, reader)
+    .first();
+  const mine = (row && Number(row.n)) || 0;
+
+  if (mine >= MAX_CLAPS_PER_READER) {
+    return jsonResponse(request, env, { slug, total: await clapTotal(db, slug), mine, added: 0 });
+  }
+
+  const add = Math.min(count, MAX_CLAPS_PER_READER - mine);
+  await db.batch([
+    db
+      .prepare(
+        "INSERT INTO clap_totals (slug, total) VALUES (?, ?) " +
+          "ON CONFLICT(slug) DO UPDATE SET total = total + excluded.total"
+      )
+      .bind(slug, add),
+    db
+      .prepare(
+        "INSERT INTO clap_readers (slug, reader, n) VALUES (?, ?, ?) " +
+          "ON CONFLICT(slug, reader) DO UPDATE SET n = n + excluded.n"
+      )
+      .bind(slug, reader, add),
+  ]);
+
+  return jsonResponse(request, env, {
+    slug,
+    total: await clapTotal(db, slug),
+    mine: mine + add,
+    added: add,
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -434,6 +546,9 @@ export default {
       if (path === "/posts" && request.method === "GET") return await handlePosts(request, env);
       if (path === "/delete" && request.method === "POST") return await handleDelete(request, env);
       if (path === "/upload" && request.method === "POST") return await handleUpload(request, env);
+      if (path === "/delete-file" && request.method === "POST") return await handleDeleteFile(request, env);
+      if (path === "/claps" && request.method === "GET") return await handleClapCount(request, env);
+      if (path === "/clap" && request.method === "POST") return await handleClap(request, env);
       return jsonResponse(request, env, { error: "Not found." }, 404);
     } catch (error) {
       if (error instanceof HttpError) {
