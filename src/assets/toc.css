@@ -39,22 +39,25 @@
 .toc .toc-4 { padding-left: 18px; font-size: 12px; }
 .toc .toc-5, .toc .toc-6 { padding-left: 28px; font-size: 12px; }
 
-/* Laptops get the list on the left. The text column narrows a little to make room. */
+/* Laptops get the list on the left. The text column narrows to make room for it. */
 
 @media (min-width: 1024px) and (max-width: 1199px) {
-  .article-body { max-width: 620px; }
+  .article-body { max-width: 600px; }
+}
+@media (min-width: 1200px) {
+  .article-body { max-width: 700px; }
 }
 @media (min-width: 1024px) {
   .toc-toggle { display: none; }
   .toc.is-visible {
     display: block; position: sticky; top: 96px; float: left;
-    width: 156px; margin-left: -172px;
+    width: 164px; margin-left: -180px;
     max-height: calc(100vh - 128px); overflow: auto;
   }
 }
 @media (min-width: 1200px) {
-  .toc.is-visible { width: 184px; margin-left: -200px; }
+  .toc.is-visible { width: 200px; margin-left: -216px; }
 }
 @media (min-width: 1360px) {
-  .toc.is-visible { width: 216px; margin-left: -232px; }
+  .toc.is-visible { width: 276px; margin-left: -292px; }
 }
