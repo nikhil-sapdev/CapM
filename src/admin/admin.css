@@ -89,6 +89,15 @@ button.back-link:hover { color: var(--ink); }
 }
 .post-actions { display: flex; gap: 6px; }
 
+/* Unused uploads: a panel under the tutorial list. */
+
+.unused {
+  margin-top: 22px; padding: 16px 18px;
+  border: 1px solid var(--line); border-radius: 6px;
+}
+.unused-title { margin: 0 0 4px; font-family: var(--serif); font-size: 20px; font-weight: 700; }
+.unused .small { margin: 0 0 6px; }
+
 /* Buttons. */
 
 button { font: inherit; }
