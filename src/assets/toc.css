@@ -42,16 +42,19 @@
 /* Laptops get the list on the left. The text column narrows a little to make room. */
 
 @media (min-width: 1024px) and (max-width: 1199px) {
-  .article-body { max-width: 636px; }
+  .article-body { max-width: 620px; }
 }
 @media (min-width: 1024px) {
   .toc-toggle { display: none; }
   .toc.is-visible {
     display: block; position: sticky; top: 96px; float: left;
-    width: 140px; margin-left: -156px;
+    width: 156px; margin-left: -172px;
     max-height: calc(100vh - 128px); overflow: auto;
   }
 }
 @media (min-width: 1200px) {
-  .toc.is-visible { width: 176px; margin-left: -192px; }
+  .toc.is-visible { width: 184px; margin-left: -200px; }
+}
+@media (min-width: 1360px) {
+  .toc.is-visible { width: 216px; margin-left: -232px; }
 }
