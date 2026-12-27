@@ -55,7 +55,11 @@ main > .article { max-width: var(--wrap); margin: 0 auto; padding: 40px 16px 88p
 .prose ul, .prose ol { padding-left: 1.4em; }
 .prose li + li { margin-top: 0.4em; }
 .prose strong { font-weight: 600; }
-.prose a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose a {
+  color: #1a5fb4; text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.prose a:hover { color: #103f7a; }
 
 .prose img { display: block; width: 100%; border-radius: 2px; }
 .prose figcaption {
@@ -63,7 +67,8 @@ main > .article { max-width: var(--wrap); margin: 0 auto; padding: 40px 16px 88p
   font-size: 13px; text-align: center;
 }
 .prose blockquote {
-  margin: 1.5em 0; padding-left: 1.25em; border-left: 2px solid var(--ink);
+  margin: 1.5em 0; padding: 18px 22px; border-left: 3px solid var(--ink);
+  border-radius: 0 4px 4px 0; background: #f6f6f4;
   font-size: 1.12em; font-style: italic; line-height: 1.5;
 }
 .prose blockquote p:last-child { margin: 0; }
