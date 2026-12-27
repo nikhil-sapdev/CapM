@@ -33,7 +33,7 @@ Now, open the folder you just created. (Menu > File > Open Folder)
 npm i -g @sap/cds
 ```
 
-> Note: If you are on Visual Studio Code on your local system. You might need to install Node.js (Follow the instructions here to [Install Node.js](https://nodejs.org/en/download))
+> 💡Note: If you are on Visual Studio Code on your local system. You might need to install Node.js (Follow the instructions here to [Install Node.js](https://nodejs.org/en/download))
 
 ### Step 2.2: Following shell command will initialize your project.
 ```powershell
