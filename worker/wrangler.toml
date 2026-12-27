@@ -3,10 +3,10 @@ main = "index.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-# Public values.
+# Public values. Change them to your own.
 GITHUB_CLIENT_ID = "PASTE_CLIENT_ID"
-ALLOWED_GITHUB_LOGINS = "nikhil-sapdev"
-ALLOWED_ORIGINS = "https://nikhil-sapdev.github.io,http://localhost:8080"
+ALLOWED_GITHUB_LOGINS = "PASTE_GITHUB_LOGIN"
+ALLOWED_ORIGINS = "https://PASTE-SITE.github.io,http://localhost:8080"
 
 # Claps database.
 # [[d1_databases]]
